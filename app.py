@@ -374,13 +374,6 @@ if st.button('Run Optimization'):
         df_activities_by_interval = df_activities_by_interval[ordered_columns]
         st.dataframe(df_activities_by_interval)
 
-        if st.checkbox("Show all PuLP variables with non-zero values"):
-            st.subheader("All Non-Zero PuLP Variables")
-            for v in model.variables():
-                if v.varValue is not None and v.varValue > 0:
-                    st.write(f"{v.name} = {v.varValue}")
-
-
     elif model.status == LpStatusInfeasible:
         st.error(f"Solver Status: {LpStatus[model.status]} (No feasible solution found)")
     else:
